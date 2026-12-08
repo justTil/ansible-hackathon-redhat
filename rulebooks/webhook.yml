@@ -1,0 +1,23 @@
+---
+# Event-Driven Ansible rulebook.
+# Listens for HTTP POSTs on port 5000 and launches the "Hello World"
+# job template in Automation Controller.
+#
+# Test:  curl -X POST -H 'Content-Type: application/json' \
+#          -d '{"message": "hi from EDA"}' http://<activation-host>:5000/endpoint
+- name: Respond to webhook events
+  hosts: all
+  sources:
+    - ansible.eda.webhook:
+        host: 0.0.0.0
+        port: 5000
+  rules:
+    - name: Launch Hello World job on incoming message
+      condition: event.payload.message is defined
+      action:
+        run_job_template:
+          name: Hello World
+          organization: Default
+          job_args:
+            extra_vars:
+              message: "{{ event.payload.message }}"

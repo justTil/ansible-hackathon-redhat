@@ -1,1 +1,3 @@
-.venv
+.venv*.retry
+.ansible/
+collections/ansible_collections/

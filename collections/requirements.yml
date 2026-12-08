@@ -1,0 +1,4 @@
+---
+# Installed automatically by Automation Controller on project sync.
+collections:
+  - name: ansible.eda

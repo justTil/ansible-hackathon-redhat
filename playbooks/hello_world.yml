@@ -1,0 +1,11 @@
+---
+- name: Hello World
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    message: "Hello from Ansible Automation Platform"
+  tasks:
+    - name: Print message
+      ansible.builtin.debug:
+        msg: "{{ message }}"
